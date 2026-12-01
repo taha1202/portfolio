@@ -47,7 +47,7 @@ export default function Home() {
         <Section id="contact" index="04" label="Contact">
           <RevealText
             as="h2"
-            text="Open to 2026 roles in AI systems and backend engineering."
+            text="Open to 2027 roles in AI systems and backend engineering."
             className="display mb-10 block max-w-[16ch] text-[clamp(2rem,6vw,4.5rem)]"
           />
           <FadeIn stagger className="flex flex-col gap-4">

@@ -1,18 +1,35 @@
 export const site = {
   name: "Muhammad Taha",
   role: "Software Engineer",
-  focus: "AI systems & backend infrastructure",
   location: "Karachi, PK",
   email: "tahaghulam10@gmail.com",
   github: "https://github.com/taha1202",
   linkedin: "https://linkedin.com/in/taha-ghulam",
-  available: "Open to 2026 roles",
+  available: "Open to 2027 roles",
 } as const;
+
+/** Filter axes for the Work section. Labels live here so UI and data agree. */
+export const AREAS = {
+  backend: "Backend",
+  ai: "AI engineering",
+  ml: "Machine learning",
+} as const;
+
+export const PLATFORMS = {
+  node: "Node.js",
+  python: "Python",
+  dotnet: ".NET",
+} as const;
+
+export type Area = keyof typeof AREAS;
+export type Platform = keyof typeof PLATFORMS;
 
 export type Project = {
   index: string;
   title: string;
   kind: string;
+  area: Area;
+  platform: Platform;
   year: string;
   summary: string;
   detail: string;
@@ -26,44 +43,10 @@ export type Project = {
 export const projects: Project[] = [
   {
     index: "01",
-    title: "Cascade",
-    kind: "Research · Developer tooling",
-    year: "2026",
-    summary:
-      "Chaos engineering for LLM agents. It injects semantically distinct faults at an agent's tool boundary, then searches for the failure modes single-fault testing structurally cannot find.",
-    detail:
-      "The claim is that agent robustness is not compositional: an agent that survives fault A and survives fault B can still fail reliably on both together. Against a reference agent with retry logic, a cache fallback, and response validation, the experiment found 27 such interaction failures — every one pairing a persistent primary outage with a degraded fallback, the path that by construction is least exercised. Single-fault testing scores that same agent at 70% robust and finds none of them.",
-    stack: ["Python", "Pydantic", "Typer", "pytest", "delta-debugging"],
-    metrics: [
-      { label: "Interaction failures", value: "27" },
-      { label: "Schedules searched", value: "510" },
-      { label: "Runtime, CPU only", value: "~7s" },
-    ],
-    repo: "https://github.com/taha1202/cascade",
-    status: "active",
-  },
-  {
-    index: "02",
-    title: "Anchor",
-    kind: "Systems / infrastructure",
-    year: "2026",
-    summary:
-      "Durable execution for LLM agents. Steps are journalled as they complete, so a run killed halfway through resumes where it stopped instead of starting over.",
-    detail:
-      "Agent frameworks treat a run as an in-memory loop, which is fine until step nine of twelve fails and the eight expensive calls before it evaporate with the process. Anchor derives state from an append-only log rather than storing it separately, because two sources of truth can disagree after a crash. That one decision makes recovery and time travel the same mechanism: resuming folds the whole log, inspecting history folds a prefix. Durability is tested by spawning real subprocesses that hard-exit mid-run, on both Linux and Windows.",
-    stack: ["Python", "Pydantic", "event sourcing", "JSONL", "pytest"],
-    metrics: [
-      { label: "Resume after hard kill", value: "Lossless" },
-      { label: "Steps re-executed", value: "Zero" },
-      { label: "CI matrix", value: "6 jobs green" },
-    ],
-    repo: "https://github.com/taha1202/anchor",
-    status: "active",
-  },
-  {
-    index: "03",
     title: "ELD Tracker",
     kind: "Full stack · Rules engine",
+    area: "backend",
+    platform: "python",
     year: "2025",
     summary:
       "Hours of Service compliance for commercial drivers. The interesting part isn't the CRUD, it's a rules engine implementing a legally defined sliding-window constraint where an off-by-one is a compliance violation.",
@@ -79,9 +62,11 @@ export const projects: Project[] = [
     status: "shipped",
   },
   {
-    index: "04",
+    index: "02",
     title: "Recruitment Platform",
     kind: "Backend · .NET",
+    area: "backend",
+    platform: "dotnet",
     year: "2025",
     summary:
       "A seven-project ASP.NET Core solution where the layering is real: domain logic, data access, identity and background jobs are separate assemblies rather than folders in one app.",
@@ -96,9 +81,11 @@ export const projects: Project[] = [
     status: "shipped",
   },
   {
-    index: "05",
+    index: "03",
     title: "FraudHunt",
     kind: "Applied machine learning",
+    area: "ml",
+    platform: "python",
     year: "2025",
     summary:
       "Counterfeit-listing detection across three signals at once — product imagery, review language, and temporal anomalies in rating behaviour.",
@@ -113,9 +100,11 @@ export const projects: Project[] = [
     status: "shipped",
   },
   {
-    index: "06",
+    index: "04",
     title: "Document Extraction Pipeline",
     kind: "Production · Applied AI",
+    area: "ai",
+    platform: "python",
     year: "2025",
     summary:
       "An agent-based pipeline that pulls structured data out of long, messy, multi-page documents and runs unattended through authentication that was never designed to be automated.",

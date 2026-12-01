@@ -62,9 +62,6 @@ export default function Hero() {
           <span data-hero-meta className="meta">
             {site.location}
           </span>
-          <span data-hero-meta className="meta">
-            {site.focus}
-          </span>
           <span data-hero-meta className="meta flex items-center gap-2 text-ember">
             <span className="inline-block h-[6px] w-[6px] rounded-full bg-ember" />
             {site.available}
@@ -101,9 +98,9 @@ export default function Hero() {
         <div className="grid grid-cols-1 gap-10 md:grid-cols-[1fr_auto] md:items-end">
           <p data-hero-lede className="prose-lede">
             I build systems where the interesting part is what happens after
-            something fails — agent runtimes that resume mid-flight, extraction
-            pipelines that run unattended, models that fuse signals no single
-            classifier catches alone.
+            something fails — extraction pipelines that run unattended, rules
+            engines where an off-by-one is a compliance violation, models that
+            fuse signals no single classifier catches alone.
           </p>
 
           <a

@@ -54,8 +54,11 @@ export default function FadeIn({
     };
   }, [y, delay, stagger]);
 
+  // In stagger mode only the children are tweened, so the wrapper must not
+  // carry `data-fade` (CSS opacity: 0) or it would hide them for good.
+  // Callers mark each staggered child with `data-fade` themselves.
   return (
-    <div ref={ref} data-fade className={className}>
+    <div ref={ref} data-fade={stagger ? undefined : ""} className={className}>
       {children}
     </div>
   );
