@@ -34,7 +34,7 @@ export const metadata: Metadata = {
     template: `%s — ${site.name}`,
   },
   description:
-    "Software engineer working on AI systems and backend infrastructure. Agent runtimes, document extraction pipelines, and applied machine learning.",
+    "Software engineer working on AI systems and backend infrastructure. Document extraction pipelines, compliance rules engines, and applied machine learning.",
   openGraph: {
     title: `${site.name} — ${site.role}`,
     description:

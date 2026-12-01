@@ -11,9 +11,8 @@ import { gsap, useGsapContext } from "@/lib/motion";
 
 const ROWS = [
   { k: "focus", v: "distributed systems" },
-  { k: "current", v: "agent runtimes" },
+  { k: "current", v: "agent pipelines" },
   { k: "reading", v: "fault-tolerant design" },
-  { k: "shipping", v: "cascade v0.1" },
 ];
 
 function useKarachiTime() {
